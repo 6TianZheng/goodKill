@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "./";
+
+message RegisterReq {
+  string username = 1;
+  string mobile = 2;
+  string password = 3;
+}
+
+message RegisterResp {
+  string msg = 1;
+  int64 code = 2;
+}
+
+message LoginReq {
+  string username = 1;
+  string mobile = 2;
+  string password = 3;
+}
+
+message LoginResp {
+  string msg = 1;
+  int64 code = 2;
+}
+
+message ProductAddReq {
+  string name = 1;
+  string images = 2;
+  string description = 3;
+  float price = 4;
+  int64 stock = 5;
+  int64 status = 6;
+}
+
+message ProductAddResp {
+  string msg = 1;
+  int64 code = 2;
+}
+
+message SecKillAddReq {
+  int64 userId = 1;
+  int64 productId = 2;
+  string times = 3;
+}
+
+message SecKillAddResp {
+  string msg = 1;
+  int64 code = 2;
+}
+
+message OrderItemAddReq {
+  int64 productId = 1;
+  int64 quantity = 2;
+}
+
+message OrderItemAddResp {
+    string orderSn = 1;
+    string payUrl = 2;
+    float total = 3;
+}
+
+message OrderItemDetailReq {
+  int64 id = 1;
+}
+
+message OrderItemDetailResp {
+    string msg = 1;
+    int64 code = 2;
+    repeated OrderItemDetail list = 3;
+}
+
+message OrderItemDetail {
+   int64 orderId = 1;
+  int64 productId = 2;
+  string productName = 3;
+  float productPrice = 4;
+  string productImg = 5;
+  int64 quantity = 6;
+}
+
+service Product {
+  rpc Login(LoginReq) returns (LoginResp);
+  rpc Register(RegisterReq) returns (RegisterResp);
+  rpc ProductAdd(ProductAddReq) returns (ProductAddResp);
+  rpc SecKillAdd(SecKillAddReq) returns (SecKillAddResp);
+  rpc OrderItemAdd(OrderItemAddReq) returns (OrderItemAddResp);
+  rpc OrderItemDetail(OrderItemDetailReq) returns (OrderItemDetailResp);
+}

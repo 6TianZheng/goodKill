@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "./";
+
+message LoginReq {
+  string username = 1;
+  string mobile = 2;
+  string password = 3;
+}
+
+message LoginResp {
+  string msg = 1;
+  int64 code = 2;
+}
+
+service Product {
+  rpc Login(LoginReq) returns (LoginResp);
+}
